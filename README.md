@@ -28,7 +28,9 @@ required.
 - **WHOOP sync** — recovery, sleep, strain and workouts, merged into permanent history.
   Each install uses its own WHOOP developer app: [docs/WHOOP-SETUP.md](docs/WHOOP-SETUP.md).
 - **Withings sync** — weight, body composition and blood pressure. Readings are **merged,
-  never overwritten**: [docs/WITHINGS-SETUP.md](docs/WITHINGS-SETUP.md).
+  never overwritten**: [docs/WITHINGS-SETUP.md](docs/WITHINGS-SETUP.md). Note the
+  [Withings+ requirement](#withings-accounts-and-withings) for accounts created after
+  12 Oct 2026.
 - **Manual readings** — blood pressure / weight entries by hand, CSV or API
   (`POST /api/readings`) into a record no sync ever touches.
 - **Dashboard** — weight trend (sparkline with real axes and delta) and sleep history.
@@ -89,6 +91,19 @@ questions along the way.
 - A domain with HTTPS (OAuth callbacks need a stable public URL)
 - Optional: a WHOOP and/or Withings account. Other scales can be fed via CSV/API —
   pluggable providers are on the roadmap.
+
+### Withings accounts and Withings+
+
+Since **12 October 2026**, Withings requires a **Withings+** membership for accounts
+created on or after that date to share health data with an app on the **free** API
+plan — including apps that are already live. Accounts created before that date are
+unaffected, and Withings' Enterprise plan lifts the requirement for specific use
+cases.
+
+So: if your Withings account is newer than 12 Oct 2026 and the hub stays empty after
+connecting, check the membership before debugging the integration. The OAuth flow and
+the sync logs will look healthy either way, because the restriction sits on Withings'
+side. Details: [Withings API plans](https://static.withings.com/content/api/plans/plans.html).
 
 ## Security notes
 
