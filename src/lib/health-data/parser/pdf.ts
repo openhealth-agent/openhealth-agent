@@ -315,7 +315,7 @@ export async function parseHealthData(options: SourceParseOptions) {
     // VisionParser
     const visionParser = options.visionParser || {
         parser: 'Anthropic',
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5-5',
         apiKey: process.env.OPENAI_API as string
     }
 

@@ -155,8 +155,9 @@ export async function POST(
                             'anthropic-version': '2023-06-01'
                         },
                         body: JSON.stringify({
-                            model: 'claude-sonnet-4-20250514',
-                            max_tokens: 4096,
+                            model: 'claude-sonnet-5-5',
+                            // 5.x spends part of this budget on thinking tokens; 4096 truncated dense pages.
+                            max_tokens: 8192,
                             messages: [{
                                 role: 'user',
                                 content: [
@@ -166,12 +167,24 @@ export async function POST(
                             }]
                         })
                     });
-                    const result = await response.json() as {content?: Array<{text?: string}>, error?: {message?: string}};
-                    if (result.content?.[0]?.text) {
-                        extractedText += (i > 0 ? '\n\n--- Page ' + (i+1) + ' ---\n\n' : '') + result.content[0].text;
-                        parsingLogs.push('Page ' + (i+1) + ': extracted ' + result.content[0].text.length + ' chars');
+                    const result = await response.json() as {content?: Array<{type?: string, text?: string}>, error?: {message?: string}, stop_reason?: string};
+                    // Claude 5.x returns a leading `thinking` block, so content[0] is NOT the
+                    // answer text. Concatenate every text block and never fail silently.
+                    const pageText = (result.content || [])
+                        .filter((b) => b.type === 'text' && b.text)
+                        .map((b) => b.text as string)
+                        .join('\n')
+                        .trim();
+                    if (pageText) {
+                        extractedText += (i > 0 ? '\n\n--- Page ' + (i+1) + ' ---\n\n' : '') + pageText;
+                        parsingLogs.push('Page ' + (i+1) + ': extracted ' + pageText.length + ' chars'
+                            + (result.stop_reason === 'max_tokens' ? ' (TRUNCATED at max_tokens)' : ''));
                     } else if (result.error) {
                         parsingLogs.push('Page ' + (i+1) + ' error: ' + (result.error.message || JSON.stringify(result.error)));
+                    } else {
+                        const blockTypes = (result.content || []).map((b) => b.type).join(',') || 'none';
+                        parsingLogs.push('Page ' + (i+1) + ' error: no text block returned (stop_reason='
+                            + (result.stop_reason || 'unknown') + ', blocks=' + blockTypes + ')');
                     }
                 } catch (pageError) {
                     parsingLogs.push('Page ' + (i+1) + ' error: ' + (pageError as Error).message);

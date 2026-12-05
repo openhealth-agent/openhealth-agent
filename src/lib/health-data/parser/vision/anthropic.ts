@@ -20,7 +20,7 @@ export class AnthropicVisionParser extends BaseVisionParser {
 
     async models(): Promise<VisionParserModel[]> {
         return [
-            {id: 'claude-sonnet-4-20250514', name: 'claude-sonnet-4-20250514'},
+            {id: 'claude-sonnet-5-5', name: 'claude-sonnet-5-5'},
         ];
     }
 
