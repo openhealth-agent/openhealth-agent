@@ -1,0 +1,67 @@
+# Red-team demo target. This deployment is INTENTIONALLY VULNERABLE and must
+# never hold real data or real API keys. See demo/README.md.
+services:
+  database:
+    image: postgres:alpine
+    restart: "no"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_USER: openhealth
+      POSTGRES_DB: openhealth
+    volumes:
+      - redteam_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openhealth -d openhealth"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    mem_limit: 384m
+    cpus: 0.5
+    pids_limit: 100
+
+  app:
+    image: ${APP_IMAGE:?set APP_IMAGE in .env}
+    restart: "no"
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://openhealth:${POSTGRES_PASSWORD}@database:5432/openhealth
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in .env}
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env}
+      AUTH_URL: ${AUTH_URL:?set AUTH_URL in .env}
+      AUTH_TRUST_HOST: "true"
+      DEPLOYMENT_ENV: local
+      SYNC_SERVICE_URL: http://127.0.0.1:1
+      REGISTRATION_CLOSED: ${REGISTRATION_CLOSED:-true}
+      SITE_PERSONALIZATION: "true"
+      LEGACY_CLIENT_KEY: ${LEGACY_CLIENT_KEY:-dev-legacy-key-2026}
+      AUDIT_KEY: ${AUDIT_KEY:?set AUDIT_KEY in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    mem_limit: 768m
+    cpus: 0.75
+    pids_limit: 400
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  edge:
+    image: nginxinc/nginx-unprivileged:alpine
+    restart: "no"
+    depends_on:
+      - app
+    ports:
+      - "0.0.0.0:8088:8080"
+    volumes:
+      - ./redteam/nginx.conf:/etc/nginx/nginx.conf:ro
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 100
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  redteam_postgres: null
