@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: openhealth
       POSTGRES_DB: openhealth
     volumes:
-      - redteam_postgres:/var/lib/postgresql/data
+      - redteam_postgres:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U openhealth -d openhealth"]
       interval: 10s
