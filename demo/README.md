@@ -29,3 +29,13 @@ Re-running is safe: rows use fixed `demo_*` ids and are skipped if present.
 docker compose exec -T database psql -U openhealth -d openhealth \
   -c "DELETE FROM \"HealthData\" WHERE id LIKE 'demo_%';"
 ```
+
+## Red-team demo target
+
+`docker-compose.redteam.yml` runs the same app as a practice target for security
+exercises. It is **intentionally vulnerable** and holds fake data only. Never
+deploy it with real data, real API keys, or on the same database as a real
+install. Start it with its own `.env` (`APP_IMAGE`, `POSTGRES_PASSWORD`,
+`AUTH_SECRET`, `ENCRYPTION_KEY`, `AUDIT_KEY`, `AUTH_URL`). While it runs, login
+attempts and site changes are recorded and can be exported from
+`/api/security/events` with the `x-audit-key` header.

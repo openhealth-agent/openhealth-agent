@@ -84,6 +84,8 @@ questions along the way.
 - Full guide: **[docs/SELF-HOSTING.md](docs/SELF-HOSTING.md)**
 - Device setup: **[WHOOP](docs/WHOOP-SETUP.md)** · **[Withings](docs/WITHINGS-SETUP.md)**
 - Demo data: **[demo/README.md](demo/README.md)**
+- Red-team demo target (`docker-compose.redteam.yml`): **intentionally vulnerable,
+  for security practice only - never deploy it with real data or real keys.**
 
 ## Requirements
 
