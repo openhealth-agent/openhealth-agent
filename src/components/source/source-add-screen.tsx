@@ -638,7 +638,7 @@ const HealthDataPreview = ({healthData, formData, setFormData, setHealthData}: H
     return (
         <>
             <div className="flex flex-col gap-4 h-full">
-                <div className="h-[40%] min-h-[300px]">
+                <div className="h-[55%] min-h-[480px]">
                     <div className="bg-white h-full overflow-y-auto rounded-lg border">
                         {(healthData?.type === HealthDataType.PERSONAL_INFO.id || healthData?.type === HealthDataType.SYMPTOMS.id) ? (
                             <div className="p-4">
@@ -663,7 +663,7 @@ const HealthDataPreview = ({healthData, formData, setFormData, setHealthData}: H
                                 </div>
                             ) : (
                                 <div className="bg-gray-50 p-4 rounded-lg relative flex flex-row h-full">
-                                    <div id="pdf" className="w-[60%] overflow-y-auto h-full">
+                                    <div id="pdf" className={cn('overflow-y-auto h-full', userBloodTestResults?.test_result ? 'w-[60%]' : 'w-full flex-1')}>
                                         <Document file={healthData.filePath}
                                                   className="w-full"
                                                   onLoadSuccess={onDocumentLoadSuccess}>
@@ -671,7 +671,7 @@ const HealthDataPreview = ({healthData, formData, setFormData, setHealthData}: H
                                                 return (
                                                     <Page
                                                         className={cn(
-                                                            'w-full',
+                                                            '!w-full !h-auto [&_canvas]:!w-full [&_canvas]:!h-auto',
                                                             {hidden: index + 1 !== page}
                                                         )}
                                                         key={`page_${index + 1}`}
