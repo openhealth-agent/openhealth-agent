@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import BrandName from '@/components/common/brand-name';
 import { useRouter } from 'next/navigation';
 import { X, ArrowLeft } from 'lucide-react';
 import SourceAddScreen from '@/components/source/source-add-screen';
@@ -15,9 +16,7 @@ export default function SourcePage() {
                         <path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/>
                         <path d="M12 6v4" opacity="0.7"/><path d="M10 10h4" opacity="0.7"/>
                     </svg>
-                    <span className="text-[16px] font-bold text-white tracking-tight">
-                        OpenHealth Agent
-                    </span>
+                    <BrandName className="text-[16px] font-bold text-white tracking-tight"/>
                 </div>
                 <div className="flex-1"/>
                 {/* No close/back button in the title bar — moved below */}

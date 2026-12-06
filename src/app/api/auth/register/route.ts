@@ -3,8 +3,13 @@ import {hash} from "bcryptjs";
 import prisma from "@/lib/prisma";
 import assistantModeSeed from "../../../../../prisma/data/assistant-mode.json";
 import llmProviderSeed from "../../../../../prisma/data/llm-provider.json";
+import {headersMeta, logSecurityEvent} from "@/lib/security-log";
 
 export async function POST(request: Request) {
+        if (process.env.REGISTRATION_CLOSED === 'true') {
+            await logSecurityEvent({kind: 'register_attempt', success: false, ...headersMeta(request.headers)});
+            return NextResponse.json({message: "Registration is closed"}, {status: 403});
+        }
     try {
         const {username, password} = await request.json();
         if (!username || !password) {

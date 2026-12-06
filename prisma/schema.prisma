@@ -208,3 +208,27 @@ enum AssistantModeVisibility {
   PUBLIC
   PRIVATE
 }
+
+
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  kind      String
+  success   Boolean
+  via       String?
+  username  String?
+  ip        String?
+  country   String?
+  city      String?
+  userAgent String?
+  source    String?
+  detail    Json?
+
+  @@index([createdAt])
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

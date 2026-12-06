@@ -1,4 +1,5 @@
 'use client'
+import BrandName from '@/components/common/brand-name';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import React, {useEffect, useMemo, useRef, useState} from 'react';
@@ -478,7 +479,7 @@ export default function Screen(
                         <path d="M12 6v4" opacity="0.7"/><path d="M10 10h4" opacity="0.7"/>
                     </svg>
                     <span className="text-[17px] font-bold text-white tracking-tight">
-                        <span className="text-[#06b6d4]">OpenHealth Agent</span>
+                        <BrandName className="text-[#06b6d4]"/>
                     </span>
                 </div>
 
