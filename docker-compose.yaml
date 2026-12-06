@@ -36,6 +36,7 @@ services:
       DEPLOYMENT_ENV: ${DEPLOYMENT_ENV}
       SYNC_API_KEY: ${SYNC_API_KEY}
       SYNC_SERVICE_URL: http://whoop-sync:3001
+      REGISTRATION_CLOSED: ${REGISTRATION_CLOSED}
     healthcheck:
       test: ["CMD-SHELL", "node -e \"fetch(\\\"http://127.0.0.1:3000/\\\").then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))\""]
       interval: 30s
